@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/applications-tracker/static/css/main.e188a844.css",
+    "main.js": "/applications-tracker/static/js/main.0e16cc5f.js",
+    "index.html": "/applications-tracker/index.html",
+    "main.e188a844.css.map": "/applications-tracker/static/css/main.e188a844.css.map",
+    "main.0e16cc5f.js.map": "/applications-tracker/static/js/main.0e16cc5f.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e188a844.css",
+    "static/js/main.0e16cc5f.js"
+  ]
+}
