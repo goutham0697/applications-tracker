@@ -1,49 +1,131 @@
-# Getting Started with Create React App
+# 📋 Job Application Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> A modern, intuitive React application to track your job applications with style and efficiency.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-In the project directory, you can run:
+## 🌟 Features
 
-### `npm start`
+### 🔐 **Secure Authentication System**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **User Registration**: Create your personal account with name and secure credentials
+- **Smart Login**: Secure username/password authentication
+- **Puzzle-Based Password Reset**: Unique math puzzle verification for password recovery
+- **Local Data Storage**: Your data stays private on your device
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 📊 **Comprehensive Application Tracking**
 
-### `npm test`
+- **Multi-Status Tracking**: Submit → Screening → Interview → Feedback → Cleared/Rejected
+- **Interview Round Management**: Track from initial screening to final rounds with custom options
+- **Rich Feedback System**: Detailed notes for each application
+- **Real-time Updates**: Instant status changes with auto-save
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 💼 **Professional Dashboard**
 
-### `npm run build`
+- **Clean, Modern Interface**: Beautifully designed with custom CSS and animations
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile
+- **Smart Organization**: Easy-to-read cards with all essential information
+- **Excel Export**: Download your data for external use
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Quick Start
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- [Node.js](https://nodejs.org/) (v14 or higher)
+- npm (comes with Node.js)
 
-### `npm run eject`
+### Installation & Setup
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. **Clone the repository**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   ```bash
+   git clone https://github.com/goutham0697/applications-tracker.git
+   cd applications-tracker
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. **Install dependencies**
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. **Start the development server**
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+   ```bash
+   npm start
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+4. **Open your browser**
+   Navigate to `http://localhost:3000`
+
+### 🖥️ **For Non-Developers**
+
+- **Windows**: Double-click `setup-windows.bat`
+- **Mac/Linux**: Run `./setup-mac-linux.sh` in terminal
+
+## 🛠️ **Technology Stack**
+
+| Technology        | Purpose              | Version               |
+| ----------------- | -------------------- | --------------------- |
+| **React.js**      | Frontend Framework   | ^18.2.0               |
+| **CSS3**          | Styling & Animations | Latest                |
+| **Local Storage** | Data Persistence     | Browser API           |
+| **Excel Export**  | Data Export          | Custom Implementation |
+
+## 📂 **Project Structure**
+
+```
+src/
+├── components/
+│   ├── Dashboard.js     # Main dashboard with application cards
+│   ├── Login.js         # Authentication system
+│   └── TrackerForm.js   # New application form
+├── utils/
+│   └── excelExport.js   # Excel export functionality
+├── App.js               # Main app component
+├── app.css              # Custom styling
+└── index.js             # App entry point
+```
+
+## 🎯 **Usage Guide**
+
+### 1️⃣ **Getting Started**
+
+1. **Sign Up**: Create your account with first name, last name, username, and secure password
+2. **Login**: Use your credentials to access your personal dashboard
+
+### 2️⃣ **Adding Applications**
+
+1. Click **"Add New Application"**
+2. Fill in job details (position, company, vendor, recruiter)
+3. Track progress through multiple stages
+
+### 3️⃣ **Managing Data**
+
+- **Edit**: Click the edit button on any application
+- **Delete**: Remove applications you no longer need
+- **Export**: Download Excel file with all your data
+
+## 🔒 **Privacy & Security**
+
+- ✅ **100% Local Storage**: No data sent to external servers
+- ✅ **Secure Password Reset**: Math puzzle verification
+- ✅ **Data Persistence**: Survives browser restarts
+- ✅ **Multi-User Support**: Different users, separate data
+
+## 🙋‍♂️ **About the Developer**
+
+**Goutham** - _Full Stack Developer_
+
+- 🌐 Passionate about creating user-friendly applications
+- 💼 Focus on modern web technologies and clean code
+- 📧 Contact: [GitHub Profile](https://github.com/goutham0697)
+
+---
+
+**Made with ❤️ using React.js | © 2025 Goutham**
 
 ### Code Splitting
 

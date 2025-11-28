@@ -59,24 +59,30 @@ function Login({ onLogin }) {
       !formData.username ||
       !formData.password
     ) {
-      setError("All fields are required");
+      setError("🚫 Oops! Please fill in all the required fields to continue.");
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      setError("Passwords do not match");
+      setError(
+        "🔒 Passwords don't match. Please make sure both password fields are identical."
+      );
       return;
     }
 
     if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters");
+      setError(
+        "🛡️ For your security, please choose a password with at least 6 characters."
+      );
       return;
     }
 
     // Check if user already exists
     const existingUser = localStorage.getItem(`user_${formData.username}`);
     if (existingUser) {
-      setError("Username already exists");
+      setError(
+        "👤 This username is already taken. Please try a different one!"
+      );
       return;
     }
 
@@ -89,8 +95,14 @@ function Login({ onLogin }) {
     };
 
     localStorage.setItem(`user_${formData.username}`, JSON.stringify(userData));
-    alert("Account created successfully! Please login.");
-    setMode("login");
+    // Show success message and redirect to login
+    setError(""); // Clear any errors
+    setTimeout(() => {
+      alert(
+        "🎉 Account created successfully! Welcome to Job Application Tracker!"
+      );
+      setMode("login");
+    }, 100);
     setFormData({
       firstName: "",
       lastName: "",
@@ -105,20 +117,24 @@ function Login({ onLogin }) {
     setError("");
 
     if (!formData.username || !formData.password) {
-      setError("Username and password are required");
+      setError("🔑 Please enter both your username and password to sign in.");
       return;
     }
 
     // Check user credentials
     const userData = localStorage.getItem(`user_${formData.username}`);
     if (!userData) {
-      setError("User not found");
+      setError(
+        "❓ Hmm, we couldn't find an account with that username. Try signing up instead!"
+      );
       return;
     }
 
     const user = JSON.parse(userData);
     if (user.password !== formData.password) {
-      setError("Invalid password");
+      setError(
+        "🚫 Incorrect password. Please try again or reset your password if you forgot it."
+      );
       return;
     }
 
@@ -173,7 +189,9 @@ function Login({ onLogin }) {
     user.password = formData.password;
     localStorage.setItem(`user_${formData.username}`, JSON.stringify(user));
 
-    alert("Password reset successfully! Please login with your new password.");
+    alert(
+      "🔐 Password reset successfully! You can now login with your new password."
+    );
     setMode("login");
     setFormData({
       firstName: "",
@@ -186,227 +204,241 @@ function Login({ onLogin }) {
     setUserAnswer("");
   };
 
-  const styles = {
-    container: {
-      maxWidth: "400px",
-      margin: "50px auto",
-      padding: "20px",
-      border: "1px solid #ddd",
-      borderRadius: "8px",
-      backgroundColor: "#f9f9f9",
-    },
-    form: {
-      display: "flex",
-      flexDirection: "column",
-      gap: "15px",
-    },
-    input: {
-      padding: "10px",
-      border: "1px solid #ccc",
-      borderRadius: "4px",
-      fontSize: "16px",
-    },
-    button: {
-      padding: "12px",
-      backgroundColor: "#007bff",
-      color: "white",
-      border: "none",
-      borderRadius: "4px",
-      fontSize: "16px",
-      cursor: "pointer",
-    },
-    linkButton: {
-      background: "none",
-      border: "none",
-      color: "#007bff",
-      cursor: "pointer",
-      textDecoration: "underline",
-      fontSize: "14px",
-    },
-    error: {
-      color: "red",
-      fontSize: "14px",
-      marginTop: "5px",
-    },
-    puzzle: {
-      padding: "10px",
-      backgroundColor: "#e9ecef",
-      border: "1px solid #ced4da",
-      borderRadius: "4px",
-      textAlign: "center",
-      fontSize: "18px",
-      fontWeight: "bold",
-    },
-  };
-
   return (
-    <div style={styles.container}>
-      {mode === "signup" && (
-        <form onSubmit={handleSignup} style={styles.form}>
-          <h2>Sign Up</h2>
-          <input
-            type="text"
-            name="firstName"
-            value={formData.firstName}
-            onChange={handleInputChange}
-            placeholder="First Name"
-            style={styles.input}
-          />
-          <input
-            type="text"
-            name="lastName"
-            value={formData.lastName}
-            onChange={handleInputChange}
-            placeholder="Last Name"
-            style={styles.input}
-          />
-          <input
-            type="text"
-            name="username"
-            value={formData.username}
-            onChange={handleInputChange}
-            placeholder="Username"
-            style={styles.input}
-          />
-          <input
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleInputChange}
-            placeholder="Password (min 6 characters)"
-            style={styles.input}
-          />
-          <input
-            type="password"
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleInputChange}
-            placeholder="Confirm Password"
-            style={styles.input}
-          />
-          {error && <div style={styles.error}>{error}</div>}
-          <button type="submit" style={styles.button}>
-            Sign Up
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("login")}
-            style={styles.linkButton}
-          >
-            Already have an account? Login
-          </button>
-        </form>
-      )}
+    <div className="auth-container">
+      <div className="auth-card fade-in">
+        {mode === "signup" && (
+          <form onSubmit={handleSignup}>
+            <div className="auth-header">
+              <h2 className="auth-title">Create Account</h2>
+              <p className="auth-subtitle">
+                Join us to track your job applications
+              </p>
+            </div>
 
-      {mode === "login" && (
-        <form onSubmit={handleLogin} style={styles.form}>
-          <h2>Login</h2>
-          <input
-            type="text"
-            name="username"
-            value={formData.username}
-            onChange={handleInputChange}
-            placeholder="Username"
-            style={styles.input}
-          />
-          <input
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleInputChange}
-            placeholder="Password"
-            style={styles.input}
-          />
-          {error && <div style={styles.error}>{error}</div>}
-          <button type="submit" style={styles.button}>
-            Login
-          </button>
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <button
-              type="button"
-              onClick={() => setMode("signup")}
-              style={styles.linkButton}
-            >
-              Create Account
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("reset")}
-              style={styles.linkButton}
-            >
-              Forgot Password?
-            </button>
-          </div>
-        </form>
-      )}
-
-      {mode === "reset" && (
-        <form onSubmit={handleResetPassword} style={styles.form}>
-          <h2>Reset Password</h2>
-          <input
-            type="text"
-            name="username"
-            value={formData.username}
-            onChange={handleInputChange}
-            placeholder="Username"
-            style={styles.input}
-          />
-
-          {puzzle.question && (
-            <>
-              <div style={styles.puzzle}>
-                Solve this puzzle: {puzzle.question}
-              </div>
+            <div className="form-group">
               <input
-                type="number"
-                value={userAnswer}
-                onChange={(e) => setUserAnswer(e.target.value)}
-                placeholder="Your answer"
-                style={styles.input}
+                type="text"
+                name="firstName"
+                value={formData.firstName}
+                onChange={handleInputChange}
+                placeholder="First Name"
+                className="form-input"
               />
+            </div>
+
+            <div className="form-group">
+              <input
+                type="text"
+                name="lastName"
+                value={formData.lastName}
+                onChange={handleInputChange}
+                placeholder="Last Name"
+                className="form-input"
+              />
+            </div>
+
+            <div className="form-group">
+              <input
+                type="text"
+                name="username"
+                value={formData.username}
+                onChange={handleInputChange}
+                placeholder="Username"
+                className="form-input"
+              />
+            </div>
+
+            <div className="form-group">
               <input
                 type="password"
                 name="password"
                 value={formData.password}
                 onChange={handleInputChange}
-                placeholder="New Password (min 6 characters)"
-                style={styles.input}
+                placeholder="Password (min 6 characters)"
+                className="form-input"
               />
+            </div>
+
+            <div className="form-group">
               <input
                 type="password"
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleInputChange}
-                placeholder="Confirm New Password"
-                style={styles.input}
+                placeholder="Confirm Password"
+                className="form-input"
               />
-            </>
-          )}
+            </div>
 
-          {error && <div style={styles.error}>{error}</div>}
-          <button type="submit" style={styles.button}>
-            {puzzle.question ? "Reset Password" : "Generate Puzzle"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode("login");
-              setPuzzle({ question: "", answer: "" });
-              setUserAnswer("");
-              setFormData({
-                firstName: "",
-                lastName: "",
-                username: "",
-                password: "",
-                confirmPassword: "",
-              });
-            }}
-            style={styles.linkButton}
-          >
-            Back to Login
-          </button>
-        </form>
-      )}
+            {error && <div className="error-message">{error}</div>}
+
+            <button type="submit" className="btn btn-primary btn-full">
+              Create Account
+            </button>
+
+            <div className="btn-group">
+              <button
+                type="button"
+                onClick={() => setMode("login")}
+                className="btn-link"
+              >
+                Already have an account? Sign In
+              </button>
+            </div>
+          </form>
+        )}
+
+        {mode === "login" && (
+          <form onSubmit={handleLogin}>
+            <div className="auth-header">
+              <h2 className="auth-title">Welcome Back</h2>
+              <p className="auth-subtitle">
+                Sign in to access your job tracker
+              </p>
+            </div>
+
+            <div className="form-group">
+              <input
+                type="text"
+                name="username"
+                value={formData.username}
+                onChange={handleInputChange}
+                placeholder="Username"
+                className="form-input"
+              />
+            </div>
+
+            <div className="form-group">
+              <input
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleInputChange}
+                placeholder="Password"
+                className="form-input"
+              />
+            </div>
+
+            {error && <div className="error-message">{error}</div>}
+
+            <button type="submit" className="btn btn-primary btn-full">
+              Sign In
+            </button>
+
+            <div className="btn-group">
+              <button
+                type="button"
+                onClick={() => setMode("signup")}
+                className="btn-link"
+              >
+                Create Account
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("reset")}
+                className="btn-link"
+              >
+                Forgot Password?
+              </button>
+            </div>
+          </form>
+        )}
+
+        {mode === "reset" && (
+          <form onSubmit={handleResetPassword}>
+            <div className="auth-header">
+              <h2 className="auth-title">Reset Password</h2>
+              <p className="auth-subtitle">
+                Solve the puzzle to reset your password
+              </p>
+            </div>
+
+            <div className="form-group">
+              <input
+                type="text"
+                name="username"
+                value={formData.username}
+                onChange={handleInputChange}
+                placeholder="Enter your username"
+                className="form-input"
+              />
+            </div>
+
+            {puzzle.question && (
+              <>
+                <div className="puzzle-container">
+                  <div className="puzzle-question">🧮 {puzzle.question}</div>
+                  <div className="puzzle-hint">
+                    Solve this math problem to continue
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <input
+                    type="number"
+                    value={userAnswer}
+                    onChange={(e) => setUserAnswer(e.target.value)}
+                    placeholder="Enter your answer"
+                    className="form-input"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <input
+                    type="password"
+                    name="password"
+                    value={formData.password}
+                    onChange={handleInputChange}
+                    placeholder="New Password (min 6 characters)"
+                    className="form-input"
+                  />
+                </div>
+
+                <div className="form-group">
+                  <input
+                    type="password"
+                    name="confirmPassword"
+                    value={formData.confirmPassword}
+                    onChange={handleInputChange}
+                    placeholder="Confirm New Password"
+                    className="form-input"
+                  />
+                </div>
+              </>
+            )}
+
+            {error && <div className="error-message">{error}</div>}
+
+            <button type="submit" className="btn btn-primary btn-full">
+              {puzzle.question
+                ? "🔐 Reset Password"
+                : "🧩 Generate Security Puzzle"}
+            </button>
+
+            <div className="btn-group">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("login");
+                  setPuzzle({ question: "", answer: "" });
+                  setUserAnswer("");
+                  setFormData({
+                    firstName: "",
+                    lastName: "",
+                    username: "",
+                    password: "",
+                    confirmPassword: "",
+                  });
+                }}
+                className="btn-link"
+              >
+                ← Back to Sign In
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

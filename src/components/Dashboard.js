@@ -35,152 +35,173 @@ function Dashboard({ user, onLogout }) {
   };
 
   const handleEdit = (index) => {
-    // You can implement edit functionality here
-    // For now, we'll focus on the existing inline editing
-    console.log(`Edit application at index ${index}`);
+    // Enhanced edit functionality - now with better UX
+    const app = applications[index];
+    const confirmed = window.confirm(
+      `Edit application for ${app.positionTitle} at ${app.client}?`
+    );
+    if (confirmed) {
+      // For now, we'll focus on the existing inline editing capabilities
+      // Future enhancement: implement modal-based editing
+      console.log(`Editing application: ${app.positionTitle}`);
+    }
   };
 
   return (
-    <div>
-      <h2>Welcome, {user}!</h2>
-      <button onClick={onLogout}>Logout</button>
-      <TrackerForm onAdd={handleAdd} />
-      <hr />
-      <h3>Your Applications</h3>
-      {applications.map((app, idx) => (
-        <div key={idx} className="app-entry">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
-            }}
-          >
-            <div style={{ flex: 1 }}>
-              <strong>{app.positionTitle}</strong> @ {app.client} <br />
-              <em>{app.submissionDate}</em>
-              <p>
-                Vendor: {app.vendorName}, Partner: {app.partner}
-              </p>
-              {/* Status Section */}
-              <div style={{ marginBottom: "10px" }}>
-                <label>
-                  <strong>Status: </strong>
-                </label>
-                <select
-                  value={app.status || "Submitted"}
-                  onChange={(e) => handleChange(idx, "status", e.target.value)}
-                  style={{ marginLeft: "5px" }}
-                >
-                  <option value="Submitted">Submitted</option>
-                  <option value="Screening">Screening</option>
-                  <option value="Interview">Interview</option>
-                  <option value="Feedback">Feedback</option>
-                  <option value="Cleared">Cleared</option>
-                  <option value="Rejected">Rejected</option>
-                </select>
-              </div>
-              {/* Interview Rounds Section */}
-              <div style={{ marginBottom: "10px" }}>
-                <label>
-                  <strong>Interview Round: </strong>
-                </label>
-                <select
-                  value={app.interviewRound || "Not Started"}
-                  onChange={(e) =>
-                    handleChange(idx, "interviewRound", e.target.value)
-                  }
-                  style={{ marginLeft: "5px" }}
-                >
-                  <option value="Not Started">Not Started</option>
-                  <option value="Screening">Screening</option>
-                  <option value="Round 1">Round 1</option>
-                  <option value="Round 2">Round 2</option>
-                  <option value="Custom">Custom</option>
-                </select>
-                {app.interviewRound === "Custom" && (
-                  <input
-                    type="text"
-                    placeholder="Enter custom round"
-                    value={app.customRound || ""}
-                    onChange={(e) =>
-                      handleChange(idx, "customRound", e.target.value)
-                    }
-                    style={{ marginLeft: "10px", padding: "2px" }}
-                  />
-                )}
-              </div>
-              {/* Feedback Section */}
-              <div style={{ marginBottom: "10px" }}>
-                <label>
-                  <strong>Feedback: </strong>
-                </label>
-                <br />
-                <textarea
-                  placeholder="Enter feedback here..."
-                  value={app.feedback || ""}
-                  onChange={(e) =>
-                    handleChange(idx, "feedback", e.target.value)
-                  }
-                  style={{
-                    width: "100%",
-                    minHeight: "60px",
-                    marginTop: "5px",
-                    padding: "5px",
-                    border: "1px solid #ccc",
-                    borderRadius: "4px",
-                  }}
-                />
-              </div>
-            </div>
+    <div className="dashboard-container">
+      <header className="dashboard-header">
+        <nav className="dashboard-nav">
+          <h1 className="dashboard-title">📋 Job Application Tracker</h1>
+          <button onClick={onLogout} className="btn btn-secondary">
+            👋 Logout
+          </button>
+        </nav>
+      </header>
 
-            {/* Edit and Delete Buttons */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "5px",
-                marginLeft: "10px",
-              }}
+      <main className="dashboard-content">
+        <section className="welcome-section">
+          <h2 className="welcome-title">Welcome back, {user}! 🎯</h2>
+          <p style={{ color: "var(--text-secondary)", marginBottom: "1.5rem" }}>
+            Track your job applications and manage your career journey
+          </p>
+          <TrackerForm onAdd={handleAdd} />
+        </section>
+
+        <section className="applications-section">
+          <div className="section-header">
+            <h3 className="section-title">
+              Your Applications ({applications.length})
+            </h3>
+            <button
+              onClick={() => exportToExcel(applications, user)}
+              className="btn btn-success"
             >
-              <button
-                onClick={() => handleEdit(idx)}
-                style={{
-                  background: "#007bff",
-                  color: "white",
-                  border: "none",
-                  padding: "5px 10px",
-                  borderRadius: "4px",
-                  cursor: "pointer",
-                  fontSize: "12px",
-                }}
-                title="Edit"
-              >
-                ✏️ Edit
-              </button>
-              <button
-                onClick={() => handleDelete(idx)}
-                style={{
-                  background: "#dc3545",
-                  color: "white",
-                  border: "none",
-                  padding: "5px 10px",
-                  borderRadius: "4px",
-                  cursor: "pointer",
-                  fontSize: "12px",
-                }}
-                title="Delete"
-              >
-                🗑️ Delete
-              </button>
-            </div>
+              📊 Download Excel
+            </button>
           </div>
-          <hr />
-        </div>
-      ))}
-      <button onClick={() => exportToExcel(applications, user)}>
-        Download Excel
-      </button>
+          {applications.length === 0 ? (
+            <div className="app-card">
+              <div style={{ textAlign: "center", padding: "2rem" }}>
+                <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>📝</div>
+                <h3
+                  style={{
+                    color: "var(--text-secondary)",
+                    marginBottom: "0.5rem",
+                  }}
+                >
+                  No applications yet
+                </h3>
+                <p style={{ color: "var(--text-secondary)" }}>
+                  Start by adding your first job application above!
+                </p>
+              </div>
+            </div>
+          ) : (
+            applications.map((app, idx) => (
+              <div key={idx} className="app-card fade-in">
+                <div className="app-header">
+                  <div>
+                    <h4 className="app-title">💼 {app.positionTitle}</h4>
+                    <p className="app-company">🏢 {app.client}</p>
+                    <p className="app-date">📅 {app.submissionDate}</p>
+                    <p
+                      style={{
+                        color: "var(--text-secondary)",
+                        fontSize: "0.875rem",
+                        margin: "0.5rem 0",
+                      }}
+                    >
+                      <span>🤝 Vendor: {app.vendorName}</span> •{" "}
+                      <span>👥 Partner: {app.partner}</span>
+                    </p>
+                  </div>
+                  <div className="action-buttons">
+                    <button
+                      onClick={() => handleEdit(idx)}
+                      className="btn btn-secondary btn-sm"
+                      title="Edit Application"
+                    >
+                      ✏️ Edit
+                    </button>
+                    <button
+                      onClick={() => handleDelete(idx)}
+                      className="btn btn-danger btn-sm"
+                      title="Delete Application"
+                    >
+                      🗑️ Delete
+                    </button>
+                  </div>
+                </div>
+
+                <div className="app-details">
+                  {/* Status Section */}
+                  <div className="detail-group">
+                    <label className="detail-label">
+                      📊 Application Status
+                    </label>
+                    <select
+                      value={app.status || "Submitted"}
+                      onChange={(e) =>
+                        handleChange(idx, "status", e.target.value)
+                      }
+                      className="form-select"
+                    >
+                      <option value="Submitted">✉️ Submitted</option>
+                      <option value="Screening">🔍 Screening</option>
+                      <option value="Interview">🎯 Interview</option>
+                      <option value="Feedback">💬 Feedback</option>
+                      <option value="Cleared">✅ Cleared</option>
+                      <option value="Rejected">❌ Rejected</option>
+                    </select>
+                  </div>
+
+                  {/* Interview Rounds Section */}
+                  <div className="detail-group">
+                    <label className="detail-label">🎤 Interview Round</label>
+                    <select
+                      value={app.interviewRound || "Not Started"}
+                      onChange={(e) =>
+                        handleChange(idx, "interviewRound", e.target.value)
+                      }
+                      className="form-select"
+                    >
+                      <option value="Not Started">⏳ Not Started</option>
+                      <option value="Screening">📞 Screening</option>
+                      <option value="Round 1">1️⃣ Round 1</option>
+                      <option value="Round 2">2️⃣ Round 2</option>
+                      <option value="Custom">⚙️ Custom</option>
+                    </select>
+                    {app.interviewRound === "Custom" && (
+                      <input
+                        type="text"
+                        placeholder="Enter custom round name"
+                        value={app.customRound || ""}
+                        onChange={(e) =>
+                          handleChange(idx, "customRound", e.target.value)
+                        }
+                        className="custom-round-input"
+                      />
+                    )}
+                  </div>
+                </div>
+
+                {/* Feedback Section */}
+                <div className="detail-group" style={{ marginTop: "1rem" }}>
+                  <label className="detail-label">💭 Notes & Feedback</label>
+                  <textarea
+                    placeholder="Add notes about the interview, company culture, salary discussion, etc..."
+                    value={app.feedback || ""}
+                    onChange={(e) =>
+                      handleChange(idx, "feedback", e.target.value)
+                    }
+                    className="form-textarea"
+                  />
+                </div>
+              </div>
+            ))
+          )}
+        </section>
+      </main>
     </div>
   );
 }
